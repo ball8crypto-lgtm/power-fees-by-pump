@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power Fees By Pump</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #1a0000 50%, #000000 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo-balls {
+            display: flex;
+            gap: 5px;
+        }
+
+        .logo-ball {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: white;
+            color: black;
+            box-shadow: 0 5px 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .logo-ball.red {
+            background: #ff0000;
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        .powerplay-text {
+            font-size: 1rem;
+            color: #888;
+            letter-spacing: 2px;
+            margin-top: 5px;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px #ff0000); }
+            to { filter: drop-shadow(0 0 30px #ff0000); }
+        }
+
+        .dev-link {
+            color: #ff6b6b;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .dev-link:hover {
+            color: #ff0000;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background: rgba(255, 0, 0, 0.1);
+            border: 2px solid #ff0000;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.2);
+        }
+
+        .info-card h3 {
+            color: #ff0000;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .info-card p {
+            color: #ffaaaa;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .prize-container {
+            background: rgba(255, 0, 0, 0.15);
+            border: 3px solid #ff0000;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: 0 0 50px rgba(255, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .prize-label {
+            font-size: 1.3rem;
+            color: #ff6b6b;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .prize-amount {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #ff0000;
+            text-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+            margin-bottom: 10px;
+        }
+
+        .prize-subtitle {
+            font-size: 1.5rem;
+            color: #ffaaaa;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            background: rgba(255, 0, 0, 0.2);
+            border: 2px solid #ff0000;
+            border-radius: 10px;
+            padding: 15px 25px;
+            min-width: 80px;
+        }
+
+        .countdown-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff0000;
+        }
+
+        .countdown-label {
+            font-size: 0.8rem;
+            color: #ff6b6b;
+            text-transform: uppercase;
+        }
+
+        .action-section {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .main-button {
+            background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
+            color: #fff;
+            border: none;
+            padding: 20px 60px;
+            font-size: 1.8rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 40px rgba(255, 0, 0, 0.5);
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+        }
+
+        .main-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(255, 0, 0, 0.7);
+        }
+
+        .main-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .wallet-input-section {
+            display: none;
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 30px;
+            background: rgba(255, 0, 0, 0.1);
+            border: 2px solid #ff0000;
+            border-radius: 15px;
+        }
+
+        .wallet-input-section.active {
+            display: block;
+        }
+
+        .wallet-input-section h3 {
+            color: #ff0000;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .wallet-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1rem;
+            border: 2px solid #ff0000;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            font-family: monospace;
+        }
+
+        .wallet-input:focus {
+            outline: none;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+        }
+
+        .submit-button {
+            background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.6);
+        }
+
+        .success-message {
+            display: none;
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 30px;
+            background: rgba(0, 255, 0, 0.1);
+            border: 2px solid #00ff00;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .success-message.active {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-message h2 {
+            color: #00ff00;
+            margin-bottom: 15px;
+            font-size: 2rem;
+        }
+
+        .success-message p {
+            color: #aaffaa;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .queue-info {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 0, 0.1);
+            border: 1px solid #ffff00;
+            border-radius: 10px;
+        }
+
+        .queue-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffff00;
+        }
+
+        .how-it-works {
+            background: rgba(255, 0, 0, 0.05);
+            border: 2px solid #ff0000;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 40px;
+        }
+
+        .how-it-works h2 {
+            color: #ff0000;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        .steps {
+            display: grid;
+            gap: 15px;
+        }
+
+        .step {
+            display: flex;
+            align-items: start;
+            gap: 15px;
+            padding: 15px;
+            background: rgba(255, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        .step-number {
+            background: #ff0000;
+            color: #fff;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .step-text {
+            color: #ffaaaa;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">New York Lottery's</div>
+            <div class="logo-container">
+                <div class="logo-balls">
+                    <div class="logo-ball">P</div>
+                    <div class="logo-ball">O</div>
+                    <div class="logo-ball">W</div>
+                    <div class="logo-ball">E</div>
+                    <div class="logo-ball">R</div>
+                    <div class="logo-ball red">FEES</div>
+                </div>
+            </div>
+            <div class="powerplay-text">POWERPLAY®</div>
+            <a href="https://pump.fun/profile/4YghApHQdwm3DpdHp6pABmyJnvLB4y6vHwHBaWWsgzhs" target="_blank" class="dev-link">
+                👨‍💻 Developer Profile
+            </a>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>⚡ Distribution Frequency</h3>
+                <p>Creator fees are automatically distributed every 15 minutes to one lucky winner in the queue.</p>
+            </div>
+            <div class="info-card">
+                <h3>💰 Prize Pool</h3>
+                <p>All creator fees from pump.fun are collected and sent to random participants.</p>
+            </div>
+            <div class="info-card">
+                <h3>🎯 Fair Selection</h3>
+                <p>Winners are selected randomly from the queue. The more you participate, the more chances you have!</p>
+            </div>
+        </div>
+
+        <div class="prize-container">
+            <div class="prize-label">Current Prize Pool</div>
+            <div class="prize-amount">$$$</div>
+            <div class="prize-subtitle">Creator Fee's</div>
+        </div>
+
+        <div class="countdown">
+            <div class="countdown-item" style="min-width: 200px;">
+                <div class="countdown-value" style="font-size: 2.5rem;">LIVE SOON</div>
+                <div class="countdown-label">Coming Soon</div>
+            </div>
+        </div>
+
+        <div class="action-section">
+            <button class="main-button" id="claimButton" onclick="showWalletInput()">CLAIM</button>
+        </div>
+
+        <div class="wallet-input-section" id="walletSection">
+            <h3>Enter Your Solana Wallet Address</h3>
+            <div class="input-group">
+                <input 
+                    type="text" 
+                    class="wallet-input" 
+                    id="walletAddress" 
+                    placeholder="Enter your Solana wallet address..."
+                    maxlength="44"
+                >
+            </div>
+            <button class="submit-button" onclick="submitWallet()">Submit Entry</button>
+        </div>
+
+        <div class="success-message" id="successMessage">
+            <h2>🎉 You're Officially Entered!</h2>
+            <p>Your wallet has been added to the raffle queue.</p>
+            <p>You will be notified when fees are distributed.</p>
+            <div class="queue-info">
+                <p>Your Position in Queue:</p>
+                <div class="queue-number" id="queuePosition">#42</div>
+            </div>
+        </div>
+
+        <div class="how-it-works">
+            <h2>How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-text">Click the <strong>CLAIM</strong> button to enter the raffle</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-text">Enter your Solana wallet address where you want to receive the fees</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-text">You'll be added to the queue and assigned a position number</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-text">Every 15 minutes, one random wallet from the queue receives all accumulated creator fees</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-text">Stay in the queue for more chances to win future distributions!</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showWalletInput() {
+            document.getElementById('claimButton').disabled = true;
+            document.getElementById('walletSection').classList.add('active');
+            document.getElementById('walletSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function submitWallet() {
+            const walletAddress = document.getElementById('walletAddress').value.trim();
+            
+            if (!walletAddress) {
+                alert('Please enter a valid Solana wallet address');
+                return;
+            }
+            
+            if (walletAddress.length < 32 || walletAddress.length > 44) {
+                alert('Please enter a valid Solana wallet address (32-44 characters)');
+                return;
+            }
+
+            // Hide wallet input section
+            document.getElementById('walletSection').classList.remove('active');
+            
+            // Show success message
+            const queuePosition = Math.floor(Math.random() * 100) + 1;
+            document.getElementById('queuePosition').textContent = '#' + queuePosition;
+            document.getElementById('successMessage').classList.add('active');
+            document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
